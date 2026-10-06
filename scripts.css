@@ -1,0 +1,10 @@
+.scripts-search-label { display:block; font-size:.85rem; margin-bottom:.4rem; color:var(--text2); }
+#scripts-search { width:100%; padding:.8rem 1rem; margin-bottom:1.25rem; border:1px solid var(--border2); border-radius:.75rem; background:var(--input-bg); color:var(--text); font:inherit; }
+.script-card { margin-bottom:1rem; padding:1.2rem; border:1px solid var(--border); border-radius:.9rem; background:var(--surface); }
+.script-card h2 { font-size:1rem; margin-bottom:.7rem; }
+.script-card p { white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.75; font-size:.9rem; }
+.script-card .script-note { color:var(--text2); font-size:.8rem; margin-bottom:.7rem; }
+.script-copy { margin-top:.9rem; padding:.5rem .9rem; background:var(--accent); color:white; border:0; border-radius:.5rem; cursor:pointer; font:inherit; font-size:.85rem; }
+#scripts-copy-status { position:sticky; bottom:0; background:var(--surface); color:var(--text2); font-size:.85rem; }
+#scripts-copy-status:not(:empty) { padding:.7rem; border:1px solid var(--border); border-radius:.5rem; }
+/* #!/mng.ui */

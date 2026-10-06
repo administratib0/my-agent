@@ -6,8 +6,8 @@
   <title>AIVA — AI Real Estate Assistant</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤍</text></svg>">
   <script src="templates.js"></script>
-  <link rel="stylesheet" href="assistant.css">
-  <script src="assistant.js" defer></script>
+  <link rel="stylesheet" href="scripts.css">
+  <script src="scripts.js" defer></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     /* ===== TOKENS ===== */
@@ -469,7 +469,7 @@
     </div>
     <button class="btn-setup" onclick="saveApiKey()">Start AIVA →</button>
     <p class="setup-note">🔒 Stored in localStorage — your device only</p>
-    <button class="pill-btn" onclick="showApp()" style="margin-top:1rem">Use approved scripts without an API key</button>
+    <button class="pill-btn" style="margin-top:1rem" onclick="showApp(); switchTab('scripts',document.getElementById('nav-scripts'))">Open scripts without an API key</button>
   </div>
 </div>
 
@@ -483,12 +483,10 @@
   <nav class="sidebar" id="sidebar">
     <div class="sidebar-logo">AI<span>VA</span></div>
 
-    <button class="nav-btn active" id="nav-scripts" onclick="switchTab('scripts',this)">
-      <span class="nav-icon">📋</span> Script Assistant
-    </button>
-    <button class="nav-btn" id="nav-realestate" onclick="switchTab('realestate',this)">
+    <button class="nav-btn active" id="nav-realestate" onclick="switchTab('realestate',this)">
       <span class="nav-icon">🏠</span> Real Estate VA
     </button>
+    <button class="nav-btn" id="nav-scripts" onclick="switchTab('scripts',this)"><span class="nav-icon">📋</span> Scripts</button>
     <button class="nav-btn" id="nav-english" onclick="switchTab('english',this)">
       <span class="nav-icon">✍️</span> Reviser
     </button>
@@ -525,7 +523,7 @@
       <div class="topbar-title">
         <button class="icon-btn mobile-menu-btn" onclick="openSidebar()">☰</button>
         <span class="live-dot"></span>
-        <span id="topbar-label">Script Assistant</span>
+        <span id="topbar-label">Real Estate VA</span>
       </div>
       <div class="topbar-actions">
         <button class="icon-btn" onclick="toggleTheme()" id="theme-btn-top" title="Toggle theme">🌙</button>
@@ -533,15 +531,12 @@
     </div>
 
     <!-- REAL ESTATE PANEL -->
-    <div class="panel active" id="panel-scripts">
-      <div class="panel-inner"><div class="panel-content" id="script-assistant"></div></div>
-    </div>
-    <div class="panel" id="panel-realestate">
+    <div class="panel active" id="panel-realestate">
       <div class="chat-feed" id="re-feed">
         <div class="chat-empty" id="re-empty">
           <div class="chat-empty-icon">🏠</div>
           <div class="chat-empty-title">Real Estate VA</div>
-          <div class="chat-empty-sub">Ask a real estate question or get one suggested reply. Use Script Assistant for the approved workflow.</div>
+          <div class="chat-empty-sub">Ask anything about real estate, or paste a lead conversation to get reply suggestions + lead temperature rating.</div>
         </div>
       </div>
       <div class="chat-input-wrap">
@@ -566,6 +561,8 @@
         <div class="input-hint">↵ Send · Shift+↵ New line · 🎙️ Voice</div>
       </div>
     </div>
+
+    <div class="panel" id="panel-scripts"><div class="panel-inner"><div class="panel-content"><h1 class="panel-title">Scripts</h1><p class="panel-desc">Your approved messages in one place. Copy the message you need.</p><label class="scripts-search-label" for="scripts-search">Find a script</label><input id="scripts-search" type="search" placeholder="Search scripts…"><div id="scripts-list"></div><p id="scripts-copy-status" role="status" aria-live="polite"></p></div></div></div>
 
     <!-- REVISER PANEL -->
     <div class="panel" id="panel-english">
@@ -629,7 +626,7 @@
   let reLength = 'short', agLength = 'short';
   let reviserTone = 'casual';
   let pinnedNotes = '';
-  let currentTab = 'scripts';
+  let currentTab = 'realestate';
 
   const STORE_RE   = 'aiva_re_history_v2';
   const STORE_AG   = 'aiva_ag_history_v2';
@@ -686,7 +683,7 @@
   }
 
   /* ===== TABS ===== */
-  const tabLabels = { scripts: '📋 Script Assistant', realestate: '🏠 Real Estate VA', english: '✍️ Reviser', chat: '🤖 Ask AIVA' };
+  const tabLabels = { scripts: '📋 Scripts', realestate: '🏠 Real Estate VA', english: '✍️ Reviser', chat: '🤖 Ask AIVA' };
   function switchTab(tab, el) {
     currentTab = tab;
     document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
@@ -822,7 +819,6 @@
 
   /* ===== GEMINI API ===== */
   async function callWithHistory(systemPrompt, history) {
-    if (!API_KEY) return 'Add an API key using Change Key to use AI features. Approved scripts work without a key.';
     const contents = [
       { role:'user',  parts:[{text: systemPrompt + '\n\n[Understood.]'}] },
       { role:'model', parts:[{text:'Understood. Ready to help.'}] },
@@ -837,7 +833,6 @@
     } catch { return 'Something went wrong. Please try again.'; }
   }
   async function callSimple(prompt) {
-    if (!API_KEY) return 'Add an API key using Change Key to use AI features. Approved scripts work without a key.';
     try {
       const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${API_KEY}`,
         { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({contents:[{role:'user',parts:[{text:prompt}]}]}) });
@@ -858,11 +853,15 @@ You are an expert Filipino Real Estate VA with deep knowledge of sales psycholog
 
 The user has shared a conversation or lead message. Your job:
 
-1. 💬 RECOMMENDED REPLY — One concise reply only.
-   Language: English only, professional but warm.
-   Choose the most appropriate response for this conversation.
+1. 🌡️ LEAD TEMPERATURE — Start with exactly: "Lead Temperature: 🔥 HOT" or "Lead Temperature: 🌤️ WARM" or "Lead Temperature: 🧊 COLD" + 1-sentence reason.
 
-2. 🎯 NEXT STEP — One short recommended action. Do not add analysis, a lead temperature rating, or alternative replies.`;
+2. 💡 SITUATION ANALYSIS — 2-3 sentences on what's really happening. What does the lead want? What's the opportunity?
+
+3. 💬 REPLY OPTIONS — Exactly 2 options labeled Option 1 / Option 2.
+   Language: English only, professional but warm.
+   Give two useful alternatives suited to the conversation. Never provide a third option.
+
+4. 🎯 NEXT STEP — One clear recommended action.`;
     }
     return REALESTATE_CONTEXT + getNotesCtx() + `
 
@@ -870,6 +869,7 @@ You are a smart experienced Filipino Real Estate VA. Think like a real VA who ha
 - Use templates as foundation but reason beyond them
 - Apply real estate best practices and Filipino communication style
 - Be practical and specific
+- When suggesting a message to send, give exactly two alternatives labeled Option 1 and Option 2. For general questions, answer directly.
  - Language: English only, professional but warm.
 - ${getLengthInstr(reLength)}`;
   }
@@ -897,8 +897,7 @@ Return ONLY a JSON array: ["q1","q2","q3"]`);
 
     // api key
     const savedKey = localStorage.getItem('gemini_api_key');
-    if (savedKey) API_KEY = savedKey;
-    if (savedKey || localStorage.getItem('aiva_script_leads_v1')) { showApp(); await initData(); }
+    if (savedKey) { API_KEY = savedKey; showApp(); await initData(); }
 
     // notes
     pinnedNotes = localStorage.getItem(STORE_NOTES) || '';
@@ -999,6 +998,7 @@ Return ONLY a JSON array: ["q1","q2","q3"]`);
     appendMsg('re-feed','ai',reply);
     await storeSave(STORE_RE, reHistory);
     btn.disabled = false; input.focus();
+
   }
 
   /* ===== REVISER ===== */

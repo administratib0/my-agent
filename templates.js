@@ -157,6 +157,15 @@ Always write the revised versions in English.
 `;
 
 const APPROVED_SCRIPTS = {
+  originalPitch: { label: 'Long pitch — original version', text: `Nice, I reached out because we help wholesalers move deals nationwide. We’ve been wholesaling for nearly a decade and have closed 400+ deals. We have a huge vetted buyer list and use InvestorLift Cartel Mode to get deals in front of thousands of investors.
+
+We can add our fee on top so you still net what you want, or work out a JV split.
+
+I’m normally more active on Instagram. You can check out my Instagram and website below if you want to get a better feel for what we do.
+
+https://www.instagram.com/leonardo.amezcua/
+
+https://dispodeal.com` },
   pitch: { label: 'Long pitch', text: `Nice! I reached out because we help wholesalers move deals nationwide. We’ve been wholesaling since 2017 and have closed 400+ deals. Between our vetted buyer list and InvestorLift Cartel Mode, we can get deals in front of thousands of investors.
 
 We can add our fee on top so you still net what you want, or work out a JV split—whatever makes the most sense for the deal.
@@ -176,7 +185,10 @@ Here’s his number to look out for: {partner} - {number}` },
   criteria: { label: 'Buyer criteria', text: `We have buyers for any property type, any price point and any market. We have been helping wholesalers for nearly a decade now and we typically have 20+ deals assigned in escrow at all times.
 
 We are great at what we do and we can move anything as long as the numbers make sense.` },
-  split: { label: 'JV split / fee', text: `We typically add our fee on top of the asking price. Sometimes it ends up being a % if we are not able to add a fee on top and that does vary. We can always go over that with you to explain how we work etc.` }
+  split: { label: 'JV split / fee', text: `We typically add our fee on top of the asking price. Sometimes it ends up being a % if we are not able to add a fee on top and that does vary. We can always go over that with you to explain how we work etc.` },
+  together: { label: 'Let’s work together', text: `Got it! We have been helping wholesalers move their deals for nearly a decade now and we typically have 20+ deals assigned in escrow at all times.
+
+Lets work together!` }
 };
 
 const DISPO_PARTNERS = {
