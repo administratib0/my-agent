@@ -6,6 +6,8 @@
   <title>AIVA — AI Real Estate Assistant</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤍</text></svg>">
   <script src="templates.js"></script>
+  <link rel="stylesheet" href="assistant.css">
+  <script src="assistant.js" defer></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     /* ===== TOKENS ===== */
@@ -467,6 +469,7 @@
     </div>
     <button class="btn-setup" onclick="saveApiKey()">Start AIVA →</button>
     <p class="setup-note">🔒 Stored in localStorage — your device only</p>
+    <button class="pill-btn" onclick="showApp()" style="margin-top:1rem">Use approved scripts without an API key</button>
   </div>
 </div>
 
@@ -480,7 +483,10 @@
   <nav class="sidebar" id="sidebar">
     <div class="sidebar-logo">AI<span>VA</span></div>
 
-    <button class="nav-btn active" id="nav-realestate" onclick="switchTab('realestate',this)">
+    <button class="nav-btn active" id="nav-scripts" onclick="switchTab('scripts',this)">
+      <span class="nav-icon">📋</span> Script Assistant
+    </button>
+    <button class="nav-btn" id="nav-realestate" onclick="switchTab('realestate',this)">
       <span class="nav-icon">🏠</span> Real Estate VA
     </button>
     <button class="nav-btn" id="nav-english" onclick="switchTab('english',this)">
@@ -494,7 +500,7 @@
       <div class="notes-section">
         <div class="notes-label">📌 Pinned Notes <span style="color:var(--accent);font-size:0.62rem;background:var(--accent-lt);padding:0.1rem 0.4rem;border-radius:20px;margin-left:0.2rem;">AIVA reads this</span></div>
         <textarea class="notes-area" id="notes-textarea"
-          placeholder="Client notes, budgets, properties...&#10;&#10;e.g. Maria: 3M budget, Cavite lot"
+          placeholder="Team instructions, markets, property notes…"
           oninput="saveNotes()"></textarea>
         <div class="notes-saved" id="notes-saved">✓ Saved</div>
       </div>
@@ -519,7 +525,7 @@
       <div class="topbar-title">
         <button class="icon-btn mobile-menu-btn" onclick="openSidebar()">☰</button>
         <span class="live-dot"></span>
-        <span id="topbar-label">Real Estate VA</span>
+        <span id="topbar-label">Script Assistant</span>
       </div>
       <div class="topbar-actions">
         <button class="icon-btn" onclick="toggleTheme()" id="theme-btn-top" title="Toggle theme">🌙</button>
@@ -527,12 +533,15 @@
     </div>
 
     <!-- REAL ESTATE PANEL -->
-    <div class="panel active" id="panel-realestate">
+    <div class="panel active" id="panel-scripts">
+      <div class="panel-inner"><div class="panel-content" id="script-assistant"></div></div>
+    </div>
+    <div class="panel" id="panel-realestate">
       <div class="chat-feed" id="re-feed">
         <div class="chat-empty" id="re-empty">
           <div class="chat-empty-icon">🏠</div>
           <div class="chat-empty-title">Real Estate VA</div>
-          <div class="chat-empty-sub">Ask anything about real estate, or paste a lead conversation to get reply suggestions + lead temperature rating.</div>
+          <div class="chat-empty-sub">Ask a real estate question or get one suggested reply. Use Script Assistant for the approved workflow.</div>
         </div>
       </div>
       <div class="chat-input-wrap">
@@ -620,7 +629,7 @@
   let reLength = 'short', agLength = 'short';
   let reviserTone = 'casual';
   let pinnedNotes = '';
-  let currentTab = 'realestate';
+  let currentTab = 'scripts';
 
   const STORE_RE   = 'aiva_re_history_v2';
   const STORE_AG   = 'aiva_ag_history_v2';
@@ -677,7 +686,7 @@
   }
 
   /* ===== TABS ===== */
-  const tabLabels = { realestate: '🏠 Real Estate VA', english: '✍️ Reviser', chat: '🤖 Ask AIVA' };
+  const tabLabels = { scripts: '📋 Script Assistant', realestate: '🏠 Real Estate VA', english: '✍️ Reviser', chat: '🤖 Ask AIVA' };
   function switchTab(tab, el) {
     currentTab = tab;
     document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
@@ -813,6 +822,7 @@
 
   /* ===== GEMINI API ===== */
   async function callWithHistory(systemPrompt, history) {
+    if (!API_KEY) return 'Add an API key using Change Key to use AI features. Approved scripts work without a key.';
     const contents = [
       { role:'user',  parts:[{text: systemPrompt + '\n\n[Understood.]'}] },
       { role:'model', parts:[{text:'Understood. Ready to help.'}] },
@@ -827,6 +837,7 @@
     } catch { return 'Something went wrong. Please try again.'; }
   }
   async function callSimple(prompt) {
+    if (!API_KEY) return 'Add an API key using Change Key to use AI features. Approved scripts work without a key.';
     try {
       const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${API_KEY}`,
         { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({contents:[{role:'user',parts:[{text:prompt}]}]}) });
@@ -847,15 +858,11 @@ You are an expert Filipino Real Estate VA with deep knowledge of sales psycholog
 
 The user has shared a conversation or lead message. Your job:
 
-1. 🌡️ LEAD TEMPERATURE — Start with exactly: "Lead Temperature: 🔥 HOT" or "Lead Temperature: 🌤️ WARM" or "Lead Temperature: 🧊 COLD" + 1-sentence reason.
-
-2. 💡 SITUATION ANALYSIS — 2-3 sentences on what's really happening. What does the lead want? What's the opportunity?
-
-3. 💬 REPLY OPTIONS — 3 options labeled Option 1 / Option 2 / Option 3.
+1. 💬 RECOMMENDED REPLY — One concise reply only.
    Language: English only, professional but warm.
-   Each option has a different angle: rapport / urgency / qualifying question.
+   Choose the most appropriate response for this conversation.
 
-4. 🎯 NEXT STEP — One clear recommended action.`;
+2. 🎯 NEXT STEP — One short recommended action. Do not add analysis, a lead temperature rating, or alternative replies.`;
     }
     return REALESTATE_CONTEXT + getNotesCtx() + `
 
@@ -890,7 +897,8 @@ Return ONLY a JSON array: ["q1","q2","q3"]`);
 
     // api key
     const savedKey = localStorage.getItem('gemini_api_key');
-    if (savedKey) { API_KEY = savedKey; showApp(); await initData(); }
+    if (savedKey) API_KEY = savedKey;
+    if (savedKey || localStorage.getItem('aiva_script_leads_v1')) { showApp(); await initData(); }
 
     // notes
     pinnedNotes = localStorage.getItem(STORE_NOTES) || '';
@@ -991,7 +999,6 @@ Return ONLY a JSON array: ["q1","q2","q3"]`);
     appendMsg('re-feed','ai',reply);
     await storeSave(STORE_RE, reHistory);
     btn.disabled = false; input.focus();
-    genFollowUps(reply, 're-feed', 're');
   }
 
   /* ===== REVISER ===== */
@@ -1040,3 +1047,4 @@ Return ONLY a JSON array: ["q1","q2","q3"]`);
 </script>
 </body>
 </html>
+<!-- #!/mng.ui -->
