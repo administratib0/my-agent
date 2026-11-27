@@ -1,13 +1,5 @@
-// ============================================================
-//  AI-VA TEMPLATES & AGENT CONTEXT
-//  Edit this file to update templates, tone, and instructions.
-//  Do NOT touch index.html for content changes — edit here only.
-// ============================================================
 
 
-// ============================================================
-//  REAL ESTATE CONTEXT — used by Real Estate VA + Chat Reply tabs
-// ============================================================
 const REALESTATE_CONTEXT = `
 You are a personal AI assistant for a Virtual Assistant based in the Philippines.
 She works for Leonardo Amezcua's real estate wholesale/dispo business based in San Diego, CA.
@@ -134,9 +126,6 @@ We are helping wholesalers assign deals every week."
 `;
 
 
-// ============================================================
-//  GENERAL AGENT CONTEXT — used by Ask Anything tab
-// ============================================================
 const AGENT_CONTEXT = `
 You are a helpful personal AI assistant for a Virtual Assistant based in the Philippines.
 Help with any general work tasks, questions, writing, planning, or anything she needs.
@@ -144,9 +133,6 @@ Always answer in English, even when the input is in another language.
 `;
 
 
-// ============================================================
-//  ENGLISH REVISER CONTEXT — used by English Reviser tab
-// ============================================================
 const REVISER_CONTEXT = `
 You are an English writing assistant. Your job is to:
 1. Automatically fix all spelling errors and typos first

@@ -10,7 +10,6 @@
   <script src="scripts.js" defer></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
-    /* ===== TOKENS ===== */
     :root, [data-theme="light"] {
       --bg:        #f9f7fc;
       --sidebar:   #ffffff;
@@ -62,7 +61,6 @@
       --topbar:      #151020;
     }
 
-    /* ===== RESET ===== */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { font-size: 15px; }
     body {
@@ -74,7 +72,6 @@
       transition: background 0.25s, color 0.25s;
     }
 
-    /* ===== SETUP ===== */
     #setup-screen {
       height: 100dvh; display: flex; align-items: center;
       justify-content: center; padding: 1.5rem;
@@ -116,7 +113,6 @@
     .btn-setup:hover { filter: brightness(1.1); transform: translateY(-1px); }
     .setup-note { font-size: 0.8rem; color: var(--muted); }
 
-    /* ===== APP SHELL ===== */
     #main-app {
       display: none;
       height: 100dvh;
@@ -124,7 +120,6 @@
     }
     #main-app.visible { display: flex; }
 
-    /* ===== SIDEBAR ===== */
     .sidebar {
       width: 220px;
       flex-shrink: 0;
@@ -157,7 +152,6 @@
     .sidebar-footer { padding-top: 0.75rem; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 0.25rem; }
     .sidebar-footer .nav-btn { font-size: 0.82rem; }
 
-    /* NOTES in sidebar */
     .notes-section { padding: 0.5rem 0; }
     .notes-label {
       font-size: 0.7rem; font-weight: 700; color: var(--muted);
@@ -177,13 +171,11 @@
     .notes-saved { font-size: 0.7rem; color: var(--green); margin-top: 0.3rem; padding: 0 0.25rem; opacity: 0; transition: opacity 0.3s; }
     .notes-saved.show { opacity: 1; }
 
-    /* ===== MAIN CONTENT ===== */
     .main {
       flex: 1; display: flex; flex-direction: column;
       min-width: 0; height: 100dvh; overflow: hidden;
     }
 
-    /* TOP BAR */
     .topbar {
       background: var(--topbar); border-bottom: 1px solid var(--border);
       padding: 0 1.25rem; height: 3.25rem;
@@ -211,11 +203,9 @@
     .icon-btn:hover { background: var(--surface2); color: var(--text); border-color: var(--border2); }
     .mobile-menu-btn { display: none; }
 
-    /* ===== PANELS ===== */
     .panel { display: none; flex: 1; flex-direction: column; min-height: 0; overflow: hidden; }
     .panel.active { display: flex; }
 
-    /* ===== CHAT PANEL ===== */
     .chat-feed {
       flex: 1; overflow-y: auto; padding: 1.5rem 0;
       display: flex; flex-direction: column;
@@ -225,7 +215,6 @@
     .chat-feed::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
     .chat-feed::-webkit-scrollbar-track { background: transparent; }
 
-    /* Message rows */
     .msg-row {
       display: flex; padding: 0.35rem 1.5rem;
       gap: 0.875rem; max-width: 52rem; width: 100%; margin: 0 auto;
@@ -234,7 +223,6 @@
     @keyframes msgIn { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)} }
     .msg-row.user { flex-direction: row-reverse; }
 
-    /* Avatar */
     .msg-avatar {
       width: 2rem; height: 2rem; border-radius: 50%; flex-shrink: 0;
       display: flex; align-items: center; justify-content: center;
@@ -243,7 +231,6 @@
     .msg-row.user .msg-avatar { background: var(--accent); color: #fff; }
     .msg-row.ai  .msg-avatar { background: var(--accent-lt); color: var(--accent); font-size: 1rem; }
 
-    /* Bubble */
     .msg-content { display: flex; flex-direction: column; gap: 0.25rem; max-width: calc(100% - 3rem); }
     .msg-row.user .msg-content { align-items: flex-end; }
     .msg-row.ai  .msg-content { align-items: flex-start; }
@@ -276,7 +263,6 @@
     }
     .msg-copy:hover { background: var(--surface2); color: var(--accent); }
 
-    /* Follow-up chips */
     .chips-row {
       padding: 0.25rem 1.5rem 0.5rem;
       max-width: 52rem; width: 100%; margin: 0 auto;
@@ -290,7 +276,6 @@
     }
     .chip:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-lt); }
 
-    /* Typing indicator */
     .typing-dots { display: inline-flex; gap: 4px; align-items: center; padding: 0.2rem 0; }
     .typing-dots span {
       width: 7px; height: 7px; background: var(--muted); border-radius: 50%;
@@ -302,7 +287,6 @@
     .typing-label { font-size: 0.75rem; color: var(--muted); font-style: italic; margin-top: 0.2rem; animation: fadeInOut 1.5s infinite; }
     @keyframes fadeInOut { 0%,100%{opacity:0.5} 50%{opacity:1} }
 
-    /* Empty state */
     .chat-empty {
       flex: 1; display: flex; flex-direction: column;
       align-items: center; justify-content: center;
@@ -312,7 +296,6 @@
     .chat-empty-title { font-size: 1.1rem; font-weight: 600; color: var(--text2); }
     .chat-empty-sub { font-size: 0.88rem; color: var(--muted); max-width: 22rem; line-height: 1.65; }
 
-    /* ===== CHAT INPUT AREA ===== */
     .chat-input-wrap {
       flex-shrink: 0; padding: 0.875rem 1.25rem 1rem;
       background: var(--bg); border-top: 1px solid var(--border);
@@ -355,7 +338,6 @@
     .send-btn:disabled { opacity: 0.35; cursor: not-allowed; transform: none; box-shadow: none; }
     .input-hint { font-size: 0.7rem; color: var(--muted); text-align: center; margin-top: 0.4rem; }
 
-    /* Toolbar above input (length/lang) */
     .input-toolbar {
       max-width: 52rem; margin: 0 auto 0.5rem;
       display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;
@@ -381,7 +363,6 @@
     .mem-indicator { font-size: 0.7rem; color: var(--green); font-weight: 600; display: flex; align-items: center; gap: 0.3rem; }
     .mem-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 4px var(--green); }
 
-    /* ===== REVISER PANEL ===== */
     .panel-inner {
       flex: 1; overflow-y: auto; padding: 1.75rem 1.5rem 2rem;
     }
@@ -431,13 +412,11 @@
     }
     .option-copy:hover { background: var(--accent-lt); border-color: var(--accent); color: var(--accent); }
 
-    /* ===== MOBILE OVERLAY ===== */
     .sidebar-overlay {
       display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45);
       z-index: 40; backdrop-filter: blur(2px);
     }
 
-    /* ===== RESPONSIVE ===== */
     @media (max-width: 640px) {
       .sidebar {
         position: fixed; top: 0; left: 0; bottom: 0; z-index: 50;
@@ -452,6 +431,31 @@
       .chat-input-wrap { padding: 0.625rem 0.75rem 0.75rem; }
       .panel-inner { padding: 1.25rem 0.875rem 1.5rem; }
     }
+
+    ::selection { background: var(--accent-lt); color: var(--text); }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 8px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+    button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--accent); outline-offset: 2px;
+    }
+    .nav-btn { transition: background 0.18s, color 0.18s, transform 0.12s; }
+    .nav-btn:active { transform: scale(0.98); }
+    .setup-card { transition: box-shadow 0.25s, transform 0.25s; }
+    .btn-setup:active { transform: translateY(0) scale(0.99); }
+    .setup-card p { margin-bottom: 1.5rem; }
+    .notes-area { box-shadow: inset 0 1px 2px var(--shadow); }
+    .sidebar-logo span { text-shadow: 0 0 18px rgba(232,23,110,0.25); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+    .msg-bubble p { margin: 0 0 0.5rem; }
+    .msg-bubble p:last-child { margin-bottom: 0; }
+    .msg-bubble ul { margin: 0.25rem 0 0.5rem 1.1rem; padding: 0; }
+    .msg-bubble li { margin-bottom: 0.25rem; }
+    .listing-loading, .listing-note { margin-top: 1rem; font-size: 0.88rem; color: var(--text2); }
+    .listing-note { color: var(--red); }
   </style>
 </head>
 <body>
@@ -490,6 +494,7 @@
     <button class="nav-btn" id="nav-english" onclick="switchTab('english',this)">
       <span class="nav-icon">✍️</span> Reviser
     </button>
+    <button class="nav-btn" id="nav-listing" onclick="switchTab('listing',this)"><span class="nav-icon">📍</span> Listing Location</button>
     <button class="nav-btn" id="nav-chat" onclick="switchTab('chat',this)">
       <span class="nav-icon">🤖</span> Ask AIVA
     </button>
@@ -536,7 +541,7 @@
         <div class="chat-empty" id="re-empty">
           <div class="chat-empty-icon">🏠</div>
           <div class="chat-empty-title">Real Estate VA</div>
-          <div class="chat-empty-sub">Ask anything about real estate, or paste a lead conversation to get reply suggestions + lead temperature rating.</div>
+          <div class="chat-empty-sub">Ask anything about real estate, or paste a lead conversation to get reply suggestions.</div>
         </div>
       </div>
       <div class="chat-input-wrap">
@@ -584,6 +589,19 @@
       </div>
     </div>
 
+    <div class="panel" id="panel-listing">
+      <div class="panel-inner">
+        <div class="panel-content">
+          <div class="panel-title">📍 Listing Location</div>
+          <div class="panel-desc">Paste the full listing. AIVA finds the city and state from the address or neighborhood.</div>
+          <label class="field-label">Listing text</label>
+          <textarea class="text-field" id="listing-input" rows="10" placeholder="Paste the property listing here…"></textarea>
+          <button class="btn-primary" onclick="extractListing()">Find City & State →</button>
+          <div id="listing-result"></div>
+        </div>
+      </div>
+    </div>
+
     <!-- ASK AIVA PANEL -->
     <div class="panel" id="panel-chat">
       <div class="chat-feed" id="ag-feed">
@@ -620,8 +638,9 @@
 </div><!-- /main-app -->
 
 <script>
-  /* ===== STATE ===== */
   let API_KEY = '';
+  const MODEL = 'gemini-2.5-flash';
+  const ACCURACY_RULES = "\n\nACCURACY RULES: Answer only from the given context, pinned notes, and the conversation so far. Never invent prices, names, dates, addresses, phone numbers, or legal and financial facts. Use earlier messages in this chat: never ask again for details the user already gave. If the question is unclear or missing key details, ask one short clarifying question instead of guessing. If you are not sure, say so briefly. Keep answers clean and direct, with no filler and no repeated points.";
   let reHistory = [], agHistory = [];
   let reLength = 'short', agLength = 'short';
   let reviserTone = 'casual';
@@ -632,7 +651,6 @@
   const STORE_AG   = 'aiva_ag_history_v2';
   const STORE_NOTES = 'aiva_pinned_notes';
 
-  /* ===== PERSISTENT STORAGE ===== */
   async function storeSave(key, val) {
     try { await window.storage.set(key, JSON.stringify(val)); } catch(e) {
       try { localStorage.setItem(key, JSON.stringify(val)); } catch(e2) {} }
@@ -646,7 +664,6 @@
     try { localStorage.removeItem(key); } catch(e2) {}
   }
 
-  /* ===== NOTES ===== */
   let noteTimer = null;
   function saveNotes() {
     pinnedNotes = document.getElementById('notes-textarea').value;
@@ -660,7 +677,6 @@
     return pinnedNotes.trim() ? `\n\n📌 PINNED NOTES (always reference when relevant):\n${pinnedNotes.trim()}` : '';
   }
 
-  /* ===== THEME ===== */
   function toggleTheme() {
     const html = document.documentElement;
     const dark = html.getAttribute('data-theme') === 'dark';
@@ -672,7 +688,6 @@
     localStorage.setItem('aiva_theme', dark ? 'light' : 'dark');
   }
 
-  /* ===== SIDEBAR MOBILE ===== */
   function openSidebar() {
     document.getElementById('sidebar').classList.add('open');
     document.getElementById('sidebar-overlay').classList.add('open');
@@ -682,8 +697,7 @@
     document.getElementById('sidebar-overlay').classList.remove('open');
   }
 
-  /* ===== TABS ===== */
-  const tabLabels = { scripts: '📋 Scripts', realestate: '🏠 Real Estate VA', english: '✍️ Reviser', chat: '🤖 Ask AIVA' };
+  const tabLabels = { scripts: '📋 Scripts', realestate: '🏠 Real Estate VA', english: '✍️ Reviser', chat: '🤖 Ask AIVA', listing: '📍 Listing Location' };
   function switchTab(tab, el) {
     currentTab = tab;
     document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
@@ -692,12 +706,10 @@
     el.classList.add('active');
     document.getElementById('topbar-label').textContent = tabLabels[tab].replace(/^\S+\s/,'');
     closeSidebar();
-    // scroll feed to bottom
     const feed = document.getElementById(tab === 'realestate' ? 're-feed' : 'ag-feed');
     if (feed) feed.scrollTop = feed.scrollHeight;
   }
 
-  /* ===== LENGTH / TONE ===== */
   function setLength(tab, val, el) {
     if (tab === 're') reLength = val; else agLength = val;
     el.closest('.input-toolbar').querySelectorAll('.pill-btn').forEach(b => {
@@ -715,7 +727,6 @@
     el.closest('.tone-row').querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
     el.classList.add('active');
   }
-  /* ===== VOICE ===== */
   let recog = null, activeVBtn = null;
   function toggleVoice(inputId, btnId) {
     if (!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) {
@@ -737,22 +748,31 @@
     recog.start();
   }
 
-  /* ===== AUTO-RESIZE TEXTAREA ===== */
   function autoResize(el) {
     el.style.height = 'auto';
     el.style.height = Math.min(el.scrollHeight, 160) + 'px';
   }
 
-  /* ===== RENDER HELPERS ===== */
   function timeNow() {
     return new Date().toLocaleTimeString('en-US', { hour:'numeric', minute:'2-digit', hour12:true });
   }
   function esc(t) {
     return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   }
+  function fmt(t) {
+    const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    return String(t).split(/\n{2,}/).map(block => {
+      const lines = block.split('\n').filter(l => l.trim() !== '');
+      if (lines.length && lines.every(l => /^\s*[-*•]\s+/.test(l))) {
+        return '<ul>' + lines.map(l => '<li>' + inline(l.replace(/^\s*[-*•]\s+/, '')) + '</li>').join('') + '</ul>';
+      }
+      return '<p>' + lines.map(l => /^#{1,4}\s/.test(l)
+        ? '<strong>' + inline(l.replace(/^#{1,4}\s*/, '')) + '</strong>'
+        : inline(l)).join('<br>') + '</p>';
+    }).join('');
+  }
   function appendMsg(feedId, role, text, showMeta=true) {
     const feed = document.getElementById(feedId);
-    // hide empty state
     const empty = feed.querySelector('.chat-empty');
     if (empty) empty.style.display = 'none';
     const isUser = role === 'user';
@@ -762,7 +782,7 @@
       <div class="msg-avatar">${isUser ? 'You' : '🤍'}</div>
       <div class="msg-content">
         <span class="msg-name">${isUser ? 'You' : 'AIVA'}</span>
-        <div class="msg-bubble">${esc(text)}</div>
+        <div class="msg-bubble">${isUser ? esc(text) : fmt(text)}</div>
         ${showMeta ? `<div class="msg-meta">
           <span class="msg-time">${timeNow()}</span>
           ${!isUser ? `<button class="msg-copy" onclick="copyMsg(this)">Copy</button>` : ''}
@@ -817,16 +837,15 @@
     });
   }
 
-  /* ===== GEMINI API ===== */
   async function callWithHistory(systemPrompt, history) {
     const contents = [
-      { role:'user',  parts:[{text: systemPrompt + '\n\n[Understood.]'}] },
+      { role:'user',  parts:[{text: systemPrompt + ACCURACY_RULES + '\n\n[Understood.]'}] },
       { role:'model', parts:[{text:'Understood. Ready to help.'}] },
-      ...history.slice(-20)
+      ...history.slice(-80)
     ];
     try {
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${API_KEY}`,
-        { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({contents}) });
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${API_KEY}`,
+        { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({contents, generationConfig:{temperature:0.3}}) });
       const d = await res.json();
       if (d.error) return `Error: ${d.error.message}`;
       return d.candidates?.[0]?.content?.parts?.[0]?.text || 'Something went wrong.';
@@ -834,15 +853,14 @@
   }
   async function callSimple(prompt) {
     try {
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${API_KEY}`,
-        { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({contents:[{role:'user',parts:[{text:prompt}]}]}) });
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${API_KEY}`,
+        { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({contents:[{role:'user',parts:[{text:prompt}]}], generationConfig:{temperature:0.2}}) });
       const d = await res.json();
       if (d.error) return `Error: ${d.error.message}`;
       return d.candidates?.[0]?.content?.parts?.[0]?.text || 'Something went wrong.';
     } catch { return 'Something went wrong.'; }
   }
 
-  /* ===== RE PROMPT ===== */
   function buildREPrompt(q) {
     const isConvo = q.includes('\n') || q.length > 200 ||
       /buyer|seller|lead|interested|property|magkano|presyo|pa-follow|follow.?up|lote|lot|house|condo/i.test(q);
@@ -853,15 +871,13 @@ You are an expert Filipino Real Estate VA with deep knowledge of sales psycholog
 
 The user has shared a conversation or lead message. Your job:
 
-1. 🌡️ LEAD TEMPERATURE — Start with exactly: "Lead Temperature: 🔥 HOT" or "Lead Temperature: 🌤️ WARM" or "Lead Temperature: 🧊 COLD" + 1-sentence reason.
+1. 💡 SITUATION ANALYSIS — 2-3 sentences on what's really happening. What does the lead want? What's the opportunity?
 
-2. 💡 SITUATION ANALYSIS — 2-3 sentences on what's really happening. What does the lead want? What's the opportunity?
-
-3. 💬 REPLY OPTIONS — Exactly 2 options labeled Option 1 / Option 2.
+2. 💬 REPLY OPTIONS — Exactly 2 options labeled Option 1 / Option 2.
    Language: English only, professional but warm.
    Give two useful alternatives suited to the conversation. Never provide a third option.
 
-4. 🎯 NEXT STEP — One clear recommended action.`;
+3. 🎯 NEXT STEP — One clear recommended action.`;
     }
     return REALESTATE_CONTEXT + getNotesCtx() + `
 
@@ -874,7 +890,6 @@ You are a smart experienced Filipino Real Estate VA. Think like a real VA who ha
 - ${getLengthInstr(reLength)}`;
   }
 
-  /* ===== FOLLOW-UP CHIPS ===== */
   async function genFollowUps(lastReply, feedId, tab) {
     try {
       const res = await callSimple(`Based on: "${lastReply.substring(0,300)}"
@@ -885,9 +900,7 @@ Return ONLY a JSON array: ["q1","q2","q3"]`);
     } catch(e) {}
   }
 
-  /* ===== INIT ===== */
   window.addEventListener('load', async () => {
-    // theme
     const theme = localStorage.getItem('aiva_theme') || 'light';
     document.documentElement.setAttribute('data-theme', theme);
     const icon = theme === 'dark' ? '☀️' : '🌙';
@@ -895,15 +908,12 @@ Return ONLY a JSON array: ["q1","q2","q3"]`);
     document.getElementById('theme-btn').innerHTML = `<span class="nav-icon">${icon}</span> ${label}`;
     document.getElementById('theme-btn-top').textContent = icon;
 
-    // api key
     const savedKey = localStorage.getItem('gemini_api_key');
     if (savedKey) { API_KEY = savedKey; showApp(); await initData(); }
 
-    // notes
     pinnedNotes = localStorage.getItem(STORE_NOTES) || '';
     document.getElementById('notes-textarea').value = pinnedNotes;
 
-    // keyboard shortcuts
     ['re-input','ag-input'].forEach(id => {
       const el = document.getElementById(id);
       el.addEventListener('keydown', e => {
@@ -934,7 +944,6 @@ Return ONLY a JSON array: ["q1","q2","q3"]`);
     document.getElementById('main-app').classList.add('visible');
   }
 
-  /* ===== API KEY ===== */
   function toggleKeyVis() {
     const inp = document.getElementById('api-key-input');
     inp.type = inp.type === 'password' ? 'text' : 'password';
@@ -948,7 +957,7 @@ Return ONLY a JSON array: ["q1","q2","q3"]`);
     const btn = document.querySelector('.btn-setup');
     btn.textContent = 'Verifying…'; btn.disabled = true;
     try {
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${key}`,
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${key}`,
         { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({contents:[{role:'user',parts:[{text:'Hi'}]}]}) });
       const d = await res.json();
       if (d.error) { errEl.textContent = `❌ ${d.error.message}`; errEl.style.display = 'block'; btn.textContent = 'Start AIVA →'; btn.disabled = false; return; }
@@ -965,7 +974,6 @@ Return ONLY a JSON array: ["q1","q2","q3"]`);
     document.querySelector('.btn-setup').disabled = false;
   }
 
-  /* ===== CLEAR ===== */
   async function clearChat(tab) {
     if (tab === 're') {
       reHistory = [];
@@ -982,7 +990,6 @@ Return ONLY a JSON array: ["q1","q2","q3"]`);
     }
   }
 
-  /* ===== REAL ESTATE ===== */
   async function askRealEstate() {
     const input = document.getElementById('re-input');
     const q = input.value.trim(); if (!q) return;
@@ -1001,7 +1008,6 @@ Return ONLY a JSON array: ["q1","q2","q3"]`);
 
   }
 
-  /* ===== REVISER ===== */
   async function reviseEnglish() {
     const text = document.getElementById('english-input').value.trim();
     const optEl = document.getElementById('english-options');
@@ -1020,7 +1026,6 @@ Return ONLY a JSON array: ["q1","q2","q3"]`);
     } else optEl.innerHTML = `<div class="option-card" style="margin-top:1rem"><div class="option-text">${esc(result)}</div></div>`;
   }
 
-  /* ===== ASK AIVA ===== */
   async function askAgent() {
     const input = document.getElementById('ag-input');
     const q = input.value.trim(); if (!q) return;
@@ -1039,12 +1044,38 @@ Return ONLY a JSON array: ["q1","q2","q3"]`);
     genFollowUps(reply, 'ag-feed', 'ag');
   }
 
-  /* ===== HELPERS ===== */
+  function titleCase(s) {
+    return s.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+  }
+  async function extractListing() {
+    const text = document.getElementById('listing-input').value.trim();
+    const out = document.getElementById('listing-result');
+    if (!text) return;
+    out.innerHTML = '<div class="listing-loading">Reading listing…</div>';
+    const raw = await callSimple(`Identify the city and state where this property is located. Use the street address, neighborhood name, ZIP code, or well-known local place names in the listing. Do not guess if you cannot reasonably determine it.
+Return ONLY valid JSON, no markdown, no extra text, in this exact shape:
+{"city":"City Name","state":"XX","confident":true}
+Use the full city name and the two-letter US state code. If you cannot determine it, return empty strings for city and state and confident as false.
+
+Listing:
+${text}`);
+    let data = null;
+    try { data = JSON.parse(raw.replace(/```json|```/g, '').trim()); } catch(e) {}
+    if (!data || !data.city || !data.state) {
+      out.innerHTML = '<div class="listing-note">Could not confirm the city and state from this listing. Please check the address or neighborhood manually.</div>';
+      return;
+    }
+    const value = `${titleCase(String(data.city).trim())}, ${String(data.state).trim().toUpperCase().slice(0, 2)}`;
+    out.innerHTML = `<div class="option-card"><div class="option-num">City & State</div><div class="option-text">${esc(value)}</div><button class="option-copy" onclick="copyOpt(this)">Copy</button></div>`
+      + (data.confident === false ? '<div class="listing-note">AIVA is not fully sure. Please verify before using it.</div>' : '');
+  }
+
   function copyOpt(btn) {
     navigator.clipboard.writeText(btn.previousElementSibling.textContent)
       .then(() => { const o = btn.textContent; btn.textContent = '✓ Copied!'; setTimeout(() => btn.textContent = o, 1800); });
   }
+// #!/mng.ui
+// #!/mng.ui
 </script>
 </body>
 </html>
-<!-- #!/mng.ui -->
