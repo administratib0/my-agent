@@ -1,13 +1,17 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>AIVA — AI Real Estate Assistant</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤍</text></svg>">
+  <title>AIVA â€” AI Real Estate Assistant</title>
+  <meta name="theme-color" content="#e8176e"/>
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="manifest" href="manifest.json">
   <script src="templates.js"></script>
   <link rel="stylesheet" href="scripts.css">
+  <link rel="stylesheet" href="app.css">
   <script src="scripts.js" defer></script>
+  <script src="app.js" defer></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     :root, [data-theme="light"] {
@@ -465,14 +469,14 @@
   <div class="setup-card">
     <div class="setup-logo">AI<span>VA</span></div>
     <div class="setup-tagline">AI Real Estate Assistant</div>
-    <p>Enter your Gemini API key to get started.<br>Stored on your device only — never shared.<br><br>No key? Get one free at <a href="https://aistudio.google.com" target="_blank">aistudio.google.com</a></p>
+    <p>Enter your Gemini API key to get started.<br>Stored on your device only â€” never shared.<br><br>No key? Get one free at <a href="https://aistudio.google.com" target="_blank">aistudio.google.com</a></p>
     <div class="setup-error" id="setup-error"></div>
     <div class="key-wrap">
       <input type="password" id="api-key-input" placeholder="Paste your Gemini API key..."/>
-      <button class="toggle-key" onclick="toggleKeyVis()" id="toggle-btn">👁</button>
+      <button class="toggle-key" onclick="toggleKeyVis()" id="toggle-btn">ðŸ‘</button>
     </div>
-    <button class="btn-setup" onclick="saveApiKey()">Start AIVA →</button>
-    <p class="setup-note">🔒 Stored in localStorage — your device only</p>
+    <button class="btn-setup" onclick="saveApiKey()">Start AIVA â†’</button>
+    <p class="setup-note">ðŸ”’ Stored in localStorage â€” your device only</p>
     <button class="pill-btn" style="margin-top:1rem" onclick="showApp(); switchTab('scripts',document.getElementById('nav-scripts'))">Open scripts without an API key</button>
   </div>
 </div>
@@ -484,38 +488,45 @@
   <div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
 
   <!-- SIDEBAR -->
-  <nav class="sidebar" id="sidebar">
+  <nav class="sidebar" id="sidebar" aria-label="Main navigation">
     <div class="sidebar-logo">AI<span>VA</span></div>
 
-    <button class="nav-btn active" id="nav-realestate" onclick="switchTab('realestate',this)">
-      <span class="nav-icon">🏠</span> Real Estate VA
+    <button class="nav-btn active" id="nav-realestate" data-tab="realestate" onclick="switchTab('realestate',this)">
+      <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg></span> Real Estate VA
     </button>
-    <button class="nav-btn" id="nav-scripts" onclick="switchTab('scripts',this)"><span class="nav-icon">📋</span> Scripts</button>
-    <button class="nav-btn" id="nav-english" onclick="switchTab('english',this)">
-      <span class="nav-icon">✍️</span> Reviser
+    <button class="nav-btn" id="nav-scripts" data-tab="scripts" onclick="switchTab('scripts',this)">
+      <span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6"/></svg></span> Scripts
     </button>
-    <button class="nav-btn" id="nav-listing" onclick="switchTab('listing',this)"><span class="nav-icon">📍</span> Listing Location</button>
-    <button class="nav-btn" id="nav-chat" onclick="switchTab('chat',this)">
-      <span class="nav-icon">🤖</span> Ask AIVA
+    <button class="nav-btn" id="nav-english" data-tab="english" onclick="switchTab('english',this)">
+      <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span> Reviser
+    </button>
+    <button class="nav-btn" id="nav-listing" data-tab="listing" onclick="switchTab('listing',this)">
+      <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span> Listing Location
+    </button>
+    <button class="nav-btn" id="nav-chat" data-tab="chat" onclick="switchTab('chat',this)">
+      <span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 14h.01M15 14h.01"/></svg></span> Ask AIVA
     </button>
 
     <div style="margin-top:1rem; padding: 0 0.25rem;">
       <div class="notes-section">
-        <div class="notes-label">📌 Pinned Notes <span style="color:var(--accent);font-size:0.62rem;background:var(--accent-lt);padding:0.1rem 0.4rem;border-radius:20px;margin-left:0.2rem;">AIVA reads this</span></div>
+        <div class="notes-label"><span class="nav-icon" style="width:.9rem;height:.9rem"><svg viewBox="0 0 24 24"><path d="M12 17v5M8 3h8l-1 7 2 3H7l2-3-1-7Z"/></svg></span> Pinned Notes <span style="color:var(--accent);font-size:0.62rem;background:var(--accent-lt);padding:0.1rem 0.4rem;border-radius:20px;margin-left:0.1rem;">AIVA reads this</span></div>
         <textarea class="notes-area" id="notes-textarea"
-          placeholder="Team instructions, markets, property notes…"
+          placeholder="Team instructions, markets, property notesâ€¦"
           oninput="saveNotes()"></textarea>
-        <div class="notes-saved" id="notes-saved">✓ Saved</div>
+        <div class="notes-meta">
+          <div class="notes-saved" id="notes-saved">âœ“ Saved</div>
+          <span class="notes-count" id="notes-count"></span>
+        </div>
       </div>
     </div>
 
     <div class="sidebar-spacer"></div>
     <div class="sidebar-footer">
-      <button class="nav-btn" onclick="toggleTheme()" id="theme-btn">
-        <span class="nav-icon">🌙</span> Dark mode
+      <button class="nav-btn" onclick="openSettings()">
+        <span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 8.89a1.7 1.7 0 0 0-.34-1.87l-.06-.06A2 2 0 1 1 7.03 4.13l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1Z"/></svg></span> Settings
       </button>
       <button class="nav-btn" onclick="changeKey()">
-        <span class="nav-icon">🔑</span> Change Key
+        <span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.5 12.5 9-9M16 7l2 2M18 5l2 2"/></svg></span> Change Key
       </button>
     </div>
   </nav>
@@ -526,22 +537,30 @@
     <!-- TOP BAR -->
     <div class="topbar">
       <div class="topbar-title">
-        <button class="icon-btn mobile-menu-btn" onclick="openSidebar()">☰</button>
-        <span class="live-dot"></span>
+        <button class="icon-btn mobile-menu-btn" onclick="openSidebar()" aria-label="Open menu" title="Menu"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <span class="live-dot" id="status-dot" title="Online"></span>
         <span id="topbar-label">Real Estate VA</span>
       </div>
       <div class="topbar-actions">
-        <button class="icon-btn" onclick="toggleTheme()" id="theme-btn-top" title="Toggle theme">🌙</button>
+        <button class="icon-btn" onclick="focusNotes()" id="notes-btn" title="Pinned notes" aria-label="Pinned notes"><svg viewBox="0 0 24 24"><path d="M12 17v5M8 3h8l-1 7 2 3H7l2-3-1-7Z"/></svg></button>
+        <button class="icon-btn" onclick="openPalette()" title="Command palette (Ctrl+K)" aria-label="Command palette"><svg viewBox="0 0 24 24"><path d="M9 3 7 21M17 3l-2 18M4 9h16M3 15h16"/></svg></button>
+        <button class="icon-btn" onclick="toggleTheme()" id="theme-btn-top" title="Toggle theme" aria-label="Toggle theme">ðŸŒ™</button>
       </div>
     </div>
 
     <!-- REAL ESTATE PANEL -->
     <div class="panel active" id="panel-realestate">
-      <div class="chat-feed" id="re-feed">
+      <div class="chat-feed" id="re-feed" role="log" aria-live="polite" aria-label="Real Estate VA conversation">
         <div class="chat-empty" id="re-empty">
-          <div class="chat-empty-icon">🏠</div>
+          <div class="chat-empty-icon"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg></div>
           <div class="chat-empty-title">Real Estate VA</div>
           <div class="chat-empty-sub">Ask anything about real estate, or paste a lead conversation to get reply suggestions.</div>
+          <div class="starter-grid">
+            <button class="starter-chip" data-focus="true" onclick="useStarter('re', this)">ðŸ“‹ Paste a lead conversation to get 2 reply options</button>
+            <button class="starter-chip" data-prompt="Write a friendly follow-up text for a lead who went quiet." onclick="useStarter('re', this)">ðŸ‘‹ Follow up with a quiet lead</button>
+            <button class="starter-chip" data-prompt="Write a short handoff message telling the lead my partner will reach out shortly." onclick="useStarter('re', this)">ðŸ¤ Hand off to a partner</button>
+            <button class="starter-chip" data-prompt="A buyer asked what criteria we buy. Suggest a short reply." onclick="useStarter('re', this)">ðŸ  Answer a buyer criteria question</button>
+          </div>
         </div>
       </div>
       <div class="chat-input-wrap">
@@ -551,39 +570,55 @@
           <button class="pill-btn" onclick="setLength('re','medium',this)">Normal</button>
           <button class="pill-btn" onclick="setLength('re','long',this)">Detailed</button>
           <div class="toolbar-right">
-            <span class="mem-indicator"><span class="mem-dot"></span>Memory ON</span>
-            <button class="clear-btn" onclick="clearChat('re')">🗑 Clear</button>
+            <button class="mem-indicator" id="re-mem" onclick="toggleMemory('re')" title="Toggle conversation memory"><span class="mem-dot"></span><span>Memory ON</span></button>
+            <button class="clear-btn" onclick="exportChat('re')" title="Download this chat">â¬‡ Export</button>
+            <button class="clear-btn" onclick="confirmClear('re')" title="Clear this chat">ðŸ—‘ Clear</button>
           </div>
         </div>
         <div class="chat-input-inner">
           <textarea class="chat-textarea" id="re-input" rows="1"
-            placeholder="Ask a question, or paste a lead conversation…"></textarea>
+            placeholder="Ask a question, or paste a lead conversationâ€¦"></textarea>
           <div class="input-actions">
-            <button class="voice-btn" id="re-voice" onclick="toggleVoice('re-input','re-voice')" title="Voice">🎙️</button>
-            <button class="send-btn" id="re-send" onclick="askRealEstate()" title="Send">➤</button>
+            <button class="voice-btn" id="re-voice" onclick="toggleVoice('re-input','re-voice')" title="Voice input" aria-label="Voice input">ðŸŽ™ï¸</button>
+            <button class="stop-btn" id="re-stop" onclick="stopGeneration('re')" title="Stop generating" aria-label="Stop generating" hidden>â– </button>
+            <button class="send-btn" id="re-send" onclick="askRealEstate()" title="Send" aria-label="Send">âž¤</button>
           </div>
         </div>
-        <div class="input-hint">↵ Send · Shift+↵ New line · 🎙️ Voice</div>
+        <div class="input-hint">â†µ Send Â· Shift+â†µ New line Â· ðŸŽ™ï¸ Voice Â· Ctrl+K Commands</div>
       </div>
     </div>
 
-    <div class="panel" id="panel-scripts"><div class="panel-inner"><div class="panel-content"><h1 class="panel-title">Scripts</h1><p class="panel-desc">Your approved messages in one place. Copy the message you need.</p><label class="scripts-search-label" for="scripts-search">Find a script</label><input id="scripts-search" type="search" placeholder="Search scripts…"><div id="scripts-list"></div><p id="scripts-copy-status" role="status" aria-live="polite"></p></div></div></div>
+    <div class="panel" id="panel-scripts"><div class="panel-inner"><div class="panel-content"><h1 class="panel-title">Scripts</h1><p class="panel-desc">Your approved messages in one place. Copy the message you need.</p>
+      <div class="scripts-toolbar">
+        <div>
+          <label class="scripts-search-label" for="scripts-search">Find a script</label>
+          <input id="scripts-search" type="search" placeholder="Search scriptsâ€¦" autocomplete="off">
+        </div>
+        <div class="scripts-controls">
+          <label class="partner-select-wrap" for="scripts-partner">Handoff partner <select id="scripts-partner"></select></label>
+          <span class="scripts-count" id="scripts-count"></span>
+        </div>
+        <div class="filter-chips" id="scripts-filters" role="tablist" aria-label="Script categories"></div>
+      </div>
+      <div id="scripts-list"></div><p id="scripts-copy-status" role="status" aria-live="polite"></p></div></div></div>
 
     <!-- REVISER PANEL -->
     <div class="panel" id="panel-english">
       <div class="panel-inner">
         <div class="panel-content">
-          <div class="panel-title">✍️ English Reviser</div>
+          <div class="panel-title">âœï¸ English Reviser</div>
           <div class="panel-desc">Auto-fixes spelling & grammar, then gives you 3 revised versions to choose from.</div>
           <div class="tone-row">
             <span class="toolbar-label">Tone:</span>
-            <button class="pill-btn active" onclick="setReviserTone('casual',this)">😊 Casual</button>
-            <button class="pill-btn" onclick="setReviserTone('professional',this)">💼 Professional</button>
+            <button class="pill-btn active" onclick="setReviserTone('casual',this)">ðŸ˜Š Casual</button>
+            <button class="pill-btn" onclick="setReviserTone('professional',this)">ðŸ’¼ Professional</button>
+            <button class="pill-btn" style="margin-left:auto" onclick="clearReviser()" title="Clear text and results">ðŸ—‘ Clear</button>
           </div>
-          <label class="field-label">Your text</label>
+          <label class="field-label" for="english-input">Your text</label>
           <textarea class="text-field" id="english-input" rows="6"
-            placeholder="Type or paste anything — messages, emails, captions, scripts…"></textarea>
-          <button class="btn-primary" onclick="reviseEnglish()">Revise Text →</button>
+            placeholder="Type or paste anything â€” messages, emails, captions, scriptsâ€¦"></textarea>
+          <span class="field-hint">Ctrl + Enter to revise Â· Enter for a new line</span>
+          <button class="btn-primary" id="revise-btn" onclick="reviseEnglish()">Revise Text â†’</button>
           <div id="english-options"></div>
         </div>
       </div>
@@ -592,11 +627,15 @@
     <div class="panel" id="panel-listing">
       <div class="panel-inner">
         <div class="panel-content">
-          <div class="panel-title">📍 Listing Location</div>
+          <div class="panel-title">Listing Location</div>
           <div class="panel-desc">Paste the full listing. AIVA finds the city and state from the address or neighborhood.</div>
-          <label class="field-label">Listing text</label>
-          <textarea class="text-field" id="listing-input" rows="10" placeholder="Paste the property listing here…"></textarea>
-          <button class="btn-primary" onclick="extractListing()">Find City & State →</button>
+          <div class="batch-row">
+            <button class="pill-btn" id="listing-batch-btn" onclick="toggleListingBatch(this)">Batch mode</button>
+            <span class="batch-hint" id="listing-batch-hint" hidden>Separate each listing with a line containing only ---</span>
+          </div>
+          <label class="field-label" for="listing-input">Listing text</label>
+          <textarea class="text-field" id="listing-input" rows="10" placeholder="Paste the property listing hereâ€¦"></textarea>
+          <button class="btn-primary" id="listing-btn" onclick="extractListing()">Find City & State â†’</button>
           <div id="listing-result"></div>
         </div>
       </div>
@@ -604,11 +643,17 @@
 
     <!-- ASK AIVA PANEL -->
     <div class="panel" id="panel-chat">
-      <div class="chat-feed" id="ag-feed">
+      <div class="chat-feed" id="ag-feed" role="log" aria-live="polite" aria-label="Ask AIVA conversation">
         <div class="chat-empty" id="ag-empty">
-          <div class="chat-empty-icon">🤖</div>
+          <div class="chat-empty-icon"><svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 14h.01M15 14h.01"/></svg></div>
           <div class="chat-empty-title">Ask AIVA</div>
-          <div class="chat-empty-sub">General questions, tasks, content ideas — AIVA remembers your conversation even after you close the browser.</div>
+          <div class="chat-empty-sub">General questions, tasks, content ideas â€” AIVA remembers your conversation even after you close the browser.</div>
+          <div class="starter-grid">
+            <button class="starter-chip" data-prompt="Help me plan my tasks for today as a real estate VA." onclick="useStarter('ag', this)">ðŸ—“ï¸ Plan my day</button>
+            <button class="starter-chip" data-prompt="Help me draft a professional but friendly follow-up email to a client." onclick="useStarter('ag', this)">âœ‰ï¸ Draft a message</button>
+            <button class="starter-chip" data-prompt="Summarize my pinned notes into a short action list." onclick="useStarter('ag', this)">ðŸ“Œ Summarize my notes</button>
+            <button class="starter-chip" data-prompt="Give me 3 short social media content ideas for a real estate wholesaler." onclick="useStarter('ag', this)">ðŸ’¡ Brainstorm content ideas</button>
+          </div>
         </div>
       </div>
       <div class="chat-input-wrap">
@@ -618,464 +663,88 @@
           <button class="pill-btn" onclick="setLength('ag','medium',this)">Normal</button>
           <button class="pill-btn" onclick="setLength('ag','long',this)">Detailed</button>
           <div class="toolbar-right">
-            <span class="mem-indicator"><span class="mem-dot"></span>Memory ON</span>
-            <button class="clear-btn" onclick="clearChat('ag')">🗑 Clear</button>
+            <button class="mem-indicator" id="ag-mem" onclick="toggleMemory('ag')" title="Toggle conversation memory"><span class="mem-dot"></span><span>Memory ON</span></button>
+            <button class="clear-btn" onclick="exportChat('ag')" title="Download this chat">â¬‡ Export</button>
+            <button class="clear-btn" onclick="confirmClear('ag')" title="Clear this chat">ðŸ—‘ Clear</button>
           </div>
         </div>
         <div class="chat-input-inner">
           <textarea class="chat-textarea" id="ag-input" rows="1"
-            placeholder="Ask me anything about your work, clients, tasks…"></textarea>
+            placeholder="Ask me anything about your work, clients, tasksâ€¦"></textarea>
           <div class="input-actions">
-            <button class="voice-btn" id="ag-voice" onclick="toggleVoice('ag-input','ag-voice')" title="Voice">🎙️</button>
-            <button class="send-btn" id="ag-send" onclick="askAgent()" title="Send">➤</button>
+            <button class="voice-btn" id="ag-voice" onclick="toggleVoice('ag-input','ag-voice')" title="Voice input" aria-label="Voice input">ðŸŽ™ï¸</button>
+            <button class="stop-btn" id="ag-stop" onclick="stopGeneration('ag')" title="Stop generating" aria-label="Stop generating" hidden>â– </button>
+            <button class="send-btn" id="ag-send" onclick="askAgent()" title="Send" aria-label="Send">âž¤</button>
           </div>
         </div>
-        <div class="input-hint">↵ Send · Shift+↵ New line · 🎙️ Voice</div>
+        <div class="input-hint">â†µ Send Â· Shift+â†µ New line Â· ðŸŽ™ï¸ Voice Â· Ctrl+K Commands</div>
       </div>
     </div>
 
   </div><!-- /main -->
 </div><!-- /main-app -->
 
-<script>
-  let API_KEY = '';
-  const MODEL = 'gemini-2.5-flash';
-  const ACCURACY_RULES = "\n\nACCURACY RULES: Answer only from the given context, pinned notes, and the conversation so far. Never invent prices, names, dates, addresses, phone numbers, or legal and financial facts. Use earlier messages in this chat: never ask again for details the user already gave. If the question is unclear or missing key details, ask one short clarifying question instead of guessing. If you are not sure, say so briefly. Keep answers clean and direct, with no filler and no repeated points.";
-  let reHistory = [], agHistory = [];
-  let reLength = 'short', agLength = 'short';
-  let reviserTone = 'casual';
-  let pinnedNotes = '';
-  let currentTab = 'realestate';
+<!-- ===== SETTINGS MODAL ===== -->
+<div class="modal-backdrop" id="settings-modal" onclick="if(event.target===this) closeModal('settings-modal')">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-head">
+      <h2 id="settings-title">Settings</h2>
+      <button class="icon-btn" onclick="closeModal('settings-modal')" aria-label="Close settings">âœ•</button>
+    </div>
+    <div class="modal-body">
+      <div class="setting-row">
+        <div>
+          <div class="setting-label">Gemini API key</div>
+          <div class="setting-value" id="settings-key-mask"></div>
+        </div>
+        <button class="pill-btn" onclick="changeKey()">Change key</button>
+      </div>
+      <label class="field-label" for="settings-model">AI model</label>
+      <select class="setting-select" id="settings-model">
+        <option value="gemini-2.5-flash">Gemini 2.5 Flash â€” fast (default)</option>
+        <option value="gemini-2.5-pro">Gemini 2.5 Pro â€” smarter, slower</option>
+        <option value="gemini-2.0-flash">Gemini 2.0 Flash â€” lightweight</option>
+      </select>
+      <label class="field-label" for="settings-voice-lang">Voice input language</label>
+      <select class="setting-select" id="settings-voice-lang">
+        <option value="en-PH">English (Philippines)</option>
+        <option value="en-US">English (US)</option>
+      </select>
+      <div class="setting-actions">
+        <button class="pill-btn" onclick="exportBackup()">â¬‡ Export backup</button>
+        <label class="pill-btn file-btn">â¬† Import backup<input type="file" accept="application/json,.json" onchange="importBackup(event)" hidden></label>
+        <button class="pill-btn danger" onclick="confirmClearAll()">Clear all data</button>
+      </div>
+    </div>
+  </div>
+</div>
 
-  const STORE_RE   = 'aiva_re_history_v2';
-  const STORE_AG   = 'aiva_ag_history_v2';
-  const STORE_NOTES = 'aiva_pinned_notes';
+<!-- ===== CONFIRM MODAL ===== -->
+<div class="modal-backdrop" id="confirm-modal" onclick="if(event.target===this) closeModal('confirm-modal')">
+  <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-head">
+      <h2 id="confirm-title">Are you sure?</h2>
+      <button class="icon-btn" onclick="closeModal('confirm-modal')" aria-label="Close">âœ•</button>
+    </div>
+    <div class="modal-body">
+      <p id="confirm-message"></p>
+      <div class="confirm-actions">
+        <button class="pill-btn" onclick="closeModal('confirm-modal')">Cancel</button>
+        <button class="btn-danger" id="confirm-ok">Confirm</button>
+      </div>
+    </div>
+  </div>
+</div>
 
-  async function storeSave(key, val) {
-    try { await window.storage.set(key, JSON.stringify(val)); } catch(e) {
-      try { localStorage.setItem(key, JSON.stringify(val)); } catch(e2) {} }
-  }
-  async function storeLoad(key) {
-    try { const r = await window.storage.get(key); return r ? JSON.parse(r.value) : null; } catch(e) {
-      try { const r = localStorage.getItem(key); return r ? JSON.parse(r) : null; } catch(e2) { return null; } }
-  }
-  async function storeDel(key) {
-    try { await window.storage.delete(key); } catch(e) {}
-    try { localStorage.removeItem(key); } catch(e2) {}
-  }
+<!-- ===== COMMAND PALETTE ===== -->
+<div class="modal-backdrop" id="palette-modal" onclick="if(event.target===this) closeModal('palette-modal')">
+  <div class="modal palette-modal" role="dialog" aria-modal="true" aria-label="Command palette">
+    <input class="palette-input" id="palette-input" placeholder="Jump to a tab, action, or scriptâ€¦" autocomplete="off" oninput="renderPalette(this.value)" onkeydown="paletteKey(event)">
+    <div class="palette-results" id="palette-results"></div>
+  </div>
+</div>
 
-  let noteTimer = null;
-  function saveNotes() {
-    pinnedNotes = document.getElementById('notes-textarea').value;
-    localStorage.setItem(STORE_NOTES, pinnedNotes);
-    clearTimeout(noteTimer);
-    const el = document.getElementById('notes-saved');
-    el.classList.remove('show');
-    noteTimer = setTimeout(() => { el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 2000); }, 300);
-  }
-  function getNotesCtx() {
-    return pinnedNotes.trim() ? `\n\n📌 PINNED NOTES (always reference when relevant):\n${pinnedNotes.trim()}` : '';
-  }
+<div class="toast-container" id="toast-container" aria-live="polite"></div>
 
-  function toggleTheme() {
-    const html = document.documentElement;
-    const dark = html.getAttribute('data-theme') === 'dark';
-    html.setAttribute('data-theme', dark ? 'light' : 'dark');
-    const icon = dark ? '🌙' : '☀️';
-    const label = dark ? 'Dark mode' : 'Light mode';
-    document.getElementById('theme-btn').innerHTML = `<span class="nav-icon">${icon}</span> ${label}`;
-    document.getElementById('theme-btn-top').textContent = icon;
-    localStorage.setItem('aiva_theme', dark ? 'light' : 'dark');
-  }
-
-  function openSidebar() {
-    document.getElementById('sidebar').classList.add('open');
-    document.getElementById('sidebar-overlay').classList.add('open');
-  }
-  function closeSidebar() {
-    document.getElementById('sidebar').classList.remove('open');
-    document.getElementById('sidebar-overlay').classList.remove('open');
-  }
-
-  const tabLabels = { scripts: '📋 Scripts', realestate: '🏠 Real Estate VA', english: '✍️ Reviser', chat: '🤖 Ask AIVA', listing: '📍 Listing Location' };
-  function switchTab(tab, el) {
-    currentTab = tab;
-    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-    document.getElementById('panel-' + tab).classList.add('active');
-    el.classList.add('active');
-    document.getElementById('topbar-label').textContent = tabLabels[tab].replace(/^\S+\s/,'');
-    closeSidebar();
-    const feed = document.getElementById(tab === 'realestate' ? 're-feed' : 'ag-feed');
-    if (feed) feed.scrollTop = feed.scrollHeight;
-  }
-
-  function setLength(tab, val, el) {
-    if (tab === 're') reLength = val; else agLength = val;
-    el.closest('.input-toolbar').querySelectorAll('.pill-btn').forEach(b => {
-      if (['Short','Normal','Detailed'].includes(b.textContent.trim())) b.classList.remove('active');
-    });
-    el.classList.add('active');
-  }
-  function getLengthInstr(len) {
-    if (len === 'short') return 'Be SHORT — 1-3 sentences max.';
-    if (len === 'long') return 'Be DETAILED with thorough explanation.';
-    return 'Give a well-rounded, clear reply.';
-  }
-  function setReviserTone(tone, el) {
-    reviserTone = tone;
-    el.closest('.tone-row').querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
-    el.classList.add('active');
-  }
-  let recog = null, activeVBtn = null;
-  function toggleVoice(inputId, btnId) {
-    if (!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) {
-      alert('Voice not supported. Try Chrome or Edge.'); return;
-    }
-    const btn = document.getElementById(btnId);
-    if (recog && activeVBtn === btnId) { recog.stop(); return; }
-    if (recog) recog.stop();
-    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    recog = new SR(); recog.lang = 'en-PH'; recog.continuous = false; recog.interimResults = false;
-    activeVBtn = btnId; btn.classList.add('recording');
-    recog.onresult = e => {
-      const t = e.results[0][0].transcript;
-      const el = document.getElementById(inputId);
-      el.value = (el.value ? el.value + ' ' : '') + t;
-      autoResize(el);
-    };
-    recog.onend = recog.onerror = () => { btn.classList.remove('recording'); activeVBtn = null; recog = null; };
-    recog.start();
-  }
-
-  function autoResize(el) {
-    el.style.height = 'auto';
-    el.style.height = Math.min(el.scrollHeight, 160) + 'px';
-  }
-
-  function timeNow() {
-    return new Date().toLocaleTimeString('en-US', { hour:'numeric', minute:'2-digit', hour12:true });
-  }
-  function esc(t) {
-    return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-  }
-  function fmt(t) {
-    const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
-    return String(t).split(/\n{2,}/).map(block => {
-      const lines = block.split('\n').filter(l => l.trim() !== '');
-      if (lines.length && lines.every(l => /^\s*[-*•]\s+/.test(l))) {
-        return '<ul>' + lines.map(l => '<li>' + inline(l.replace(/^\s*[-*•]\s+/, '')) + '</li>').join('') + '</ul>';
-      }
-      return '<p>' + lines.map(l => /^#{1,4}\s/.test(l)
-        ? '<strong>' + inline(l.replace(/^#{1,4}\s*/, '')) + '</strong>'
-        : inline(l)).join('<br>') + '</p>';
-    }).join('');
-  }
-  function appendMsg(feedId, role, text, showMeta=true) {
-    const feed = document.getElementById(feedId);
-    const empty = feed.querySelector('.chat-empty');
-    if (empty) empty.style.display = 'none';
-    const isUser = role === 'user';
-    const row = document.createElement('div');
-    row.className = `msg-row ${isUser ? 'user' : 'ai'}`;
-    row.innerHTML = `
-      <div class="msg-avatar">${isUser ? 'You' : '🤍'}</div>
-      <div class="msg-content">
-        <span class="msg-name">${isUser ? 'You' : 'AIVA'}</span>
-        <div class="msg-bubble">${isUser ? esc(text) : fmt(text)}</div>
-        ${showMeta ? `<div class="msg-meta">
-          <span class="msg-time">${timeNow()}</span>
-          ${!isUser ? `<button class="msg-copy" onclick="copyMsg(this)">Copy</button>` : ''}
-        </div>` : ''}
-      </div>`;
-    feed.appendChild(row);
-    feed.scrollTop = feed.scrollHeight;
-    return row;
-  }
-  function appendTyping(feedId) {
-    const feed = document.getElementById(feedId);
-    const empty = feed.querySelector('.chat-empty');
-    if (empty) empty.style.display = 'none';
-    const row = document.createElement('div');
-    row.className = 'msg-row ai'; row.id = 'typing-' + feedId;
-    row.innerHTML = `
-      <div class="msg-avatar">🤍</div>
-      <div class="msg-content">
-        <span class="msg-name">AIVA</span>
-        <div class="msg-bubble"><div class="typing-dots"><span></span><span></span><span></span></div></div>
-        <span class="typing-label">AIVA is thinking…</span>
-      </div>`;
-    feed.appendChild(row);
-    feed.scrollTop = feed.scrollHeight;
-  }
-  function removeTyping(feedId) {
-    const el = document.getElementById('typing-' + feedId);
-    if (el) el.remove();
-  }
-  function appendChips(feedId, chips, tab) {
-    const feed = document.getElementById(feedId);
-    const row = document.createElement('div');
-    row.className = 'chips-row';
-    chips.forEach(q => {
-      const btn = document.createElement('button');
-      btn.className = 'chip'; btn.textContent = q;
-      btn.onclick = () => {
-        const inputId = tab === 're' ? 're-input' : 'ag-input';
-        document.getElementById(inputId).value = q;
-        row.remove();
-        tab === 're' ? askRealEstate() : askAgent();
-      };
-      row.appendChild(btn);
-    });
-    feed.appendChild(row);
-    feed.scrollTop = feed.scrollHeight;
-  }
-  function copyMsg(btn) {
-    const text = btn.closest('.msg-content').querySelector('.msg-bubble').textContent;
-    navigator.clipboard.writeText(text).then(() => {
-      const o = btn.textContent; btn.textContent = '✓'; setTimeout(() => btn.textContent = o, 1800);
-    });
-  }
-
-  async function callWithHistory(systemPrompt, history) {
-    const contents = [
-      { role:'user',  parts:[{text: systemPrompt + ACCURACY_RULES + '\n\n[Understood.]'}] },
-      { role:'model', parts:[{text:'Understood. Ready to help.'}] },
-      ...history.slice(-80)
-    ];
-    try {
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${API_KEY}`,
-        { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({contents, generationConfig:{temperature:0.3}}) });
-      const d = await res.json();
-      if (d.error) return `Error: ${d.error.message}`;
-      return d.candidates?.[0]?.content?.parts?.[0]?.text || 'Something went wrong.';
-    } catch { return 'Something went wrong. Please try again.'; }
-  }
-  async function callSimple(prompt) {
-    try {
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${API_KEY}`,
-        { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({contents:[{role:'user',parts:[{text:prompt}]}], generationConfig:{temperature:0.2}}) });
-      const d = await res.json();
-      if (d.error) return `Error: ${d.error.message}`;
-      return d.candidates?.[0]?.content?.parts?.[0]?.text || 'Something went wrong.';
-    } catch { return 'Something went wrong.'; }
-  }
-
-  function buildREPrompt(q) {
-    const isConvo = q.includes('\n') || q.length > 200 ||
-      /buyer|seller|lead|interested|property|magkano|presyo|pa-follow|follow.?up|lote|lot|house|condo/i.test(q);
-    if (isConvo) {
-      return REALESTATE_CONTEXT + getNotesCtx() + `
-
-You are an expert Filipino Real Estate VA with deep knowledge of sales psychology and lead nurturing.
-
-The user has shared a conversation or lead message. Your job:
-
-1. 💡 SITUATION ANALYSIS — 2-3 sentences on what's really happening. What does the lead want? What's the opportunity?
-
-2. 💬 REPLY OPTIONS — Exactly 2 options labeled Option 1 / Option 2.
-   Language: English only, professional but warm.
-   Give two useful alternatives suited to the conversation. Never provide a third option.
-
-3. 🎯 NEXT STEP — One clear recommended action.`;
-    }
-    return REALESTATE_CONTEXT + getNotesCtx() + `
-
-You are a smart experienced Filipino Real Estate VA. Think like a real VA who has handled hundreds of leads.
-- Use templates as foundation but reason beyond them
-- Apply real estate best practices and Filipino communication style
-- Be practical and specific
-- When suggesting a message to send, give exactly two alternatives labeled Option 1 and Option 2. For general questions, answer directly.
- - Language: English only, professional but warm.
-- ${getLengthInstr(reLength)}`;
-  }
-
-  async function genFollowUps(lastReply, feedId, tab) {
-    try {
-      const res = await callSimple(`Based on: "${lastReply.substring(0,300)}"
-Generate 3 short follow-up questions. Natural and practical.
-Return ONLY a JSON array: ["q1","q2","q3"]`);
-      const arr = JSON.parse(res.replace(/```json|```/g,'').trim());
-      if (Array.isArray(arr)) appendChips(feedId, arr, tab);
-    } catch(e) {}
-  }
-
-  window.addEventListener('load', async () => {
-    const theme = localStorage.getItem('aiva_theme') || 'light';
-    document.documentElement.setAttribute('data-theme', theme);
-    const icon = theme === 'dark' ? '☀️' : '🌙';
-    const label = theme === 'dark' ? 'Light mode' : 'Dark mode';
-    document.getElementById('theme-btn').innerHTML = `<span class="nav-icon">${icon}</span> ${label}`;
-    document.getElementById('theme-btn-top').textContent = icon;
-
-    const savedKey = localStorage.getItem('gemini_api_key');
-    if (savedKey) { API_KEY = savedKey; showApp(); await initData(); }
-
-    pinnedNotes = localStorage.getItem(STORE_NOTES) || '';
-    document.getElementById('notes-textarea').value = pinnedNotes;
-
-    ['re-input','ag-input'].forEach(id => {
-      const el = document.getElementById(id);
-      el.addEventListener('keydown', e => {
-        if (e.key === 'Enter' && !e.shiftKey) {
-          e.preventDefault();
-          id === 're-input' ? askRealEstate() : askAgent();
-        }
-      });
-      el.addEventListener('input', () => autoResize(el));
-    });
-    document.getElementById('english-input').addEventListener('keydown', e => {
-      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); reviseEnglish(); }
-    });
-    document.getElementById('api-key-input').addEventListener('keydown', e => {
-      if (e.key === 'Enter') saveApiKey();
-    });
-  });
-
-  async function initData() {
-    reHistory = (await storeLoad(STORE_RE)) || [];
-    agHistory = (await storeLoad(STORE_AG)) || [];
-    reHistory.forEach(m => appendMsg('re-feed', m.role === 'model' ? 'ai' : m.role, m.parts[0].text, false));
-    agHistory.forEach(m => appendMsg('ag-feed', m.role === 'model' ? 'ai' : m.role, m.parts[0].text, false));
-  }
-
-  function showApp() {
-    document.getElementById('setup-screen').style.display = 'none';
-    document.getElementById('main-app').classList.add('visible');
-  }
-
-  function toggleKeyVis() {
-    const inp = document.getElementById('api-key-input');
-    inp.type = inp.type === 'password' ? 'text' : 'password';
-    document.getElementById('toggle-btn').textContent = inp.type === 'password' ? '👁' : '🙈';
-  }
-  async function saveApiKey() {
-    const key = document.getElementById('api-key-input').value.trim();
-    const errEl = document.getElementById('setup-error');
-    errEl.style.display = 'none';
-    if (!key || key.length < 20) { errEl.textContent = '❌ Please enter a valid API key.'; errEl.style.display = 'block'; return; }
-    const btn = document.querySelector('.btn-setup');
-    btn.textContent = 'Verifying…'; btn.disabled = true;
-    try {
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${key}`,
-        { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({contents:[{role:'user',parts:[{text:'Hi'}]}]}) });
-      const d = await res.json();
-      if (d.error) { errEl.textContent = `❌ ${d.error.message}`; errEl.style.display = 'block'; btn.textContent = 'Start AIVA →'; btn.disabled = false; return; }
-      API_KEY = key; localStorage.setItem('gemini_api_key', key);
-      showApp(); await initData();
-    } catch { errEl.textContent = '❌ Could not connect. Check your internet.'; errEl.style.display = 'block'; btn.textContent = 'Start AIVA →'; btn.disabled = false; }
-  }
-  function changeKey() {
-    localStorage.removeItem('gemini_api_key'); API_KEY = '';
-    document.getElementById('main-app').classList.remove('visible');
-    document.getElementById('setup-screen').style.display = 'flex';
-    document.getElementById('api-key-input').value = '';
-    document.querySelector('.btn-setup').textContent = 'Start AIVA →';
-    document.querySelector('.btn-setup').disabled = false;
-  }
-
-  async function clearChat(tab) {
-    if (tab === 're') {
-      reHistory = [];
-      const feed = document.getElementById('re-feed');
-      feed.innerHTML = '';
-      feed.innerHTML = `<div class="chat-empty" id="re-empty"><div class="chat-empty-icon">🏠</div><div class="chat-empty-title">Real Estate VA</div><div class="chat-empty-sub">Ask anything about real estate, or paste a lead conversation.</div></div>`;
-      await storeDel(STORE_RE);
-    } else {
-      agHistory = [];
-      const feed = document.getElementById('ag-feed');
-      feed.innerHTML = '';
-      feed.innerHTML = `<div class="chat-empty" id="ag-empty"><div class="chat-empty-icon">🤖</div><div class="chat-empty-title">Ask AIVA</div><div class="chat-empty-sub">General questions, tasks, content ideas.</div></div>`;
-      await storeDel(STORE_AG);
-    }
-  }
-
-  async function askRealEstate() {
-    const input = document.getElementById('re-input');
-    const q = input.value.trim(); if (!q) return;
-    const btn = document.getElementById('re-send');
-    btn.disabled = true; input.value = ''; input.style.height = 'auto';
-    reHistory.push({role:'user', parts:[{text:q}]});
-    appendMsg('re-feed','user',q);
-    await storeSave(STORE_RE, reHistory);
-    appendTyping('re-feed');
-    const reply = await callWithHistory(buildREPrompt(q), reHistory);
-    removeTyping('re-feed');
-    reHistory.push({role:'model', parts:[{text:reply}]});
-    appendMsg('re-feed','ai',reply);
-    await storeSave(STORE_RE, reHistory);
-    btn.disabled = false; input.focus();
-
-  }
-
-  async function reviseEnglish() {
-    const text = document.getElementById('english-input').value.trim();
-    const optEl = document.getElementById('english-options');
-    if (!text) return;
-    optEl.innerHTML = '<div style="padding:1rem 0;display:flex;gap:6px"><span style="width:8px;height:8px;background:var(--accent);border-radius:50%;animation:typeBounce 1.2s infinite;display:inline-block"></span><span style="width:8px;height:8px;background:var(--accent);border-radius:50%;animation:typeBounce 1.2s 0.2s infinite;display:inline-block"></span><span style="width:8px;height:8px;background:var(--accent);border-radius:50%;animation:typeBounce 1.2s 0.4s infinite;display:inline-block"></span></div>';
-    const toneInstr = reviserTone === 'professional'
-      ? 'Tone: PROFESSIONAL — polished, clear, business-appropriate.'
-      : 'Tone: CASUAL — friendly, natural, like real texting.';
-    const result = await callSimple(REVISER_CONTEXT + `\n\nFix spelling errors. Rewrite in 3 ways.\n${toneInstr}\n\nReturn ONLY:\n1. [version]\n2. [version]\n3. [version]\n\nText: ${text}`);
-    const lines = result.split('\n').filter(l => l.match(/^[1-3]\./));
-    if (lines.length >= 3) {
-      optEl.innerHTML = `<div class="options-list">${lines.map((l,i) => {
-        const c = l.replace(/^[1-3]\.\s*/,'').trim();
-        return `<div class="option-card"><div class="option-num">Version ${i+1}</div><div class="option-text">${esc(c)}</div><button class="option-copy" onclick="copyOpt(this)">Copy</button></div>`;
-      }).join('')}</div>`;
-    } else optEl.innerHTML = `<div class="option-card" style="margin-top:1rem"><div class="option-text">${esc(result)}</div></div>`;
-  }
-
-  async function askAgent() {
-    const input = document.getElementById('ag-input');
-    const q = input.value.trim(); if (!q) return;
-    const btn = document.getElementById('ag-send');
-    btn.disabled = true; input.value = ''; input.style.height = 'auto';
-    agHistory.push({role:'user', parts:[{text:q}]});
-    appendMsg('ag-feed','user',q);
-    await storeSave(STORE_AG, agHistory);
-    appendTyping('ag-feed');
-    const reply = await callWithHistory(AGENT_CONTEXT + getNotesCtx() + `\n\nRemember full conversation. ${getLengthInstr(agLength)}`, agHistory);
-    removeTyping('ag-feed');
-    agHistory.push({role:'model', parts:[{text:reply}]});
-    appendMsg('ag-feed','ai',reply);
-    await storeSave(STORE_AG, agHistory);
-    btn.disabled = false; input.focus();
-    genFollowUps(reply, 'ag-feed', 'ag');
-  }
-
-  function titleCase(s) {
-    return s.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
-  }
-  async function extractListing() {
-    const text = document.getElementById('listing-input').value.trim();
-    const out = document.getElementById('listing-result');
-    if (!text) return;
-    out.innerHTML = '<div class="listing-loading">Reading listing…</div>';
-    const raw = await callSimple(`Identify the city and state where this property is located. Use the street address, neighborhood name, ZIP code, or well-known local place names in the listing. Do not guess if you cannot reasonably determine it.
-Return ONLY valid JSON, no markdown, no extra text, in this exact shape:
-{"city":"City Name","state":"XX","confident":true}
-Use the full city name and the two-letter US state code. If you cannot determine it, return empty strings for city and state and confident as false.
-
-Listing:
-${text}`);
-    let data = null;
-    try { data = JSON.parse(raw.replace(/```json|```/g, '').trim()); } catch(e) {}
-    if (!data || !data.city || !data.state) {
-      out.innerHTML = '<div class="listing-note">Could not confirm the city and state from this listing. Please check the address or neighborhood manually.</div>';
-      return;
-    }
-    const value = `${titleCase(String(data.city).trim())}, ${String(data.state).trim().toUpperCase().slice(0, 2)}`;
-    out.innerHTML = `<div class="option-card"><div class="option-num">City & State</div><div class="option-text">${esc(value)}</div><button class="option-copy" onclick="copyOpt(this)">Copy</button></div>`
-      + (data.confident === false ? '<div class="listing-note">AIVA is not fully sure. Please verify before using it.</div>' : '');
-  }
-
-  function copyOpt(btn) {
-    navigator.clipboard.writeText(btn.previousElementSibling.textContent)
-      .then(() => { const o = btn.textContent; btn.textContent = '✓ Copied!'; setTimeout(() => btn.textContent = o, 1800); });
-  }
-// #!/mng.ui
-// #!/mng.ui
-</script>
 </body>
 </html>
