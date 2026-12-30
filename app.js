@@ -98,7 +98,7 @@ function applyTheme(theme) {
   const btn = document.getElementById('theme-btn-top');
   if (btn) btn.innerHTML = theme === 'dark' ? SUN_SVG : MOON_SVG;
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', theme === 'dark' ? '#0d0a12' : '#e8176e');
+  if (meta) meta.setAttribute('content', theme === 'dark' ? '#0a0712' : '#7c3aed');
 }
 function toggleTheme() {
   const dark = document.documentElement.getAttribute('data-theme') === 'dark';
@@ -110,9 +110,12 @@ function refreshStatus() {
   const dot = document.getElementById('status-dot');
   if (!dot) return;
   const busy = !!(activeControllers.re || activeControllers.ag);
-  dot.classList.toggle('offline', !navigator.onLine);
-  dot.classList.toggle('busy', busy && navigator.onLine);
-  dot.title = !navigator.onLine ? 'Offline' : busy ? 'AIVA is responding…' : 'Online';
+  const offline = !navigator.onLine;
+  dot.classList.toggle('offline', offline);
+  dot.classList.toggle('busy', busy && !offline);
+  dot.title = offline ? 'Offline' : busy ? 'AIVA is responding…' : 'Online';
+  const label = document.getElementById('status-text');
+  if (label) label.textContent = offline ? 'Offline' : busy ? 'Thinking…' : 'Online';
 }
 
 /* ---------- sidebar & tabs ---------- */

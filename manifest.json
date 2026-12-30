@@ -4,8 +4,8 @@
   "description": "Browser-based AI assistant for a real estate virtual assistant.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#f9f7fc",
-  "theme_color": "#e8176e",
+  "background_color": "#f4f1fb",
+  "theme_color": "#7c3aed",
   "icons": [
     {
       "src": "icon.svg",

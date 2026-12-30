@@ -1,5 +1,5 @@
 /* AIVA offline shell service worker */
-const CACHE = 'aiva-shell-v2';
+const CACHE = 'aiva-shell-v3';
 const CORE = [
   './',
   './index.html',
