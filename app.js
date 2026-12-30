@@ -463,11 +463,29 @@ function appendChips(feedId, chips, tab) {
 }
 
 /* ---------- Gemini calls ---------- */
+/* Gemini rejects unknown fields (like our internal `ts` timestamp), so only
+   send clean { role, parts } turns. Consecutive same-role turns are merged. */
+function toGeminiTurns(history) {
+  const turns = [];
+  for (const m of (history || [])) {
+    if (!m) continue;
+    const role = m.role === 'model' ? 'model' : m.role === 'user' ? 'user' : null;
+    if (!role) continue;
+    const text = Array.isArray(m.parts)
+      ? m.parts.map(p => (p && typeof p.text === 'string') ? p.text : '').join('')
+      : (typeof m.text === 'string' ? m.text : '');
+    if (!text.trim()) continue;
+    const prev = turns[turns.length - 1];
+    if (prev && prev.role === role) prev.parts[0].text += '\n\n' + text;
+    else turns.push({ role, parts: [{ text }] });
+  }
+  return turns;
+}
 async function callWithHistory(systemPrompt, history) {
   const contents = [
     { role: 'user', parts: [{ text: systemPrompt + ACCURACY_RULES + '\n\n[Understood.]' }] },
     { role: 'model', parts: [{ text: 'Understood. Ready to help.' }] },
-    ...history
+    ...toGeminiTurns(history)
   ];
   try {
     const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${API_KEY}`,
@@ -490,7 +508,7 @@ async function streamGemini(systemPrompt, history, onChunk, signal) {
   const contents = [
     { role: 'user', parts: [{ text: systemPrompt + ACCURACY_RULES + '\n\n[Understood.]' }] },
     { role: 'model', parts: [{ text: 'Understood. Ready to help.' }] },
-    ...history
+    ...toGeminiTurns(history)
   ];
   const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:streamGenerateContent?alt=sse&key=${API_KEY}`,
     { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents, generationConfig: { temperature: 0.3 } }), signal });
